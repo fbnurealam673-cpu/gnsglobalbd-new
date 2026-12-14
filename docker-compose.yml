@@ -1,0 +1,13 @@
+services:
+  gnsglobalbd-new:
+    image: ${DOCKER_IMAGE:-mdshadhinkn/artifact:gnsglobalbd-new-latest}
+    container_name: gnsglobalbd-new
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=3000

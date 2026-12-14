@@ -11,4 +11,4 @@ const headers = [
     `connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net${dev ? ' ws: wss:' : ''}; frame-ancestors 'none'` },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
 ];
-module.exports = { poweredByHeader: false, async headers() { return [{ source: '/:path*', headers }]; } };
+module.exports = { output: 'standalone', poweredByHeader: false, async headers() { return [{ source: '/:path*', headers }]; } };

@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+.dockerignore
+DEPLOY.md
+START-HERE.md
+npm-debug.log*
+.DS_Store
+.github
