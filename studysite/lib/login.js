@@ -20,3 +20,13 @@ export async function loginFlow(req, { table, field, role, cookie, exp, maxAge }
     return NextResponse.json({ error: process.env.NODE_ENV === 'production' ? 'Server error' : 'Server error: ' + e.message }, { status: 500 });
   }
 }
+
+
+
+} catch (e) {
+  console.error('LOGIN_ERROR:', e);
+  return NextResponse.json(
+    { error: 'Server error: ' + (e?.message || String(e)) },
+    { status: 500 }
+  );
+}
