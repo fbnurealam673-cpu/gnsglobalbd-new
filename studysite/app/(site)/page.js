@@ -1,55 +1,60 @@
-import Link from 'next/link';
+import Link from 'next/link'; import { sceneFor, HERO_SCENE } from '@/lib/scenes'; import Icon from '@/components/home/Icon';
 import { getContent, safeUrl } from '@/lib/content'; import { q } from '@/lib/db'; import { getGoogle } from '@/lib/reviews';
-import { pageMeta, heroSlides, siteUrl, absUrl, ld } from '@/lib/seo'; import { listCols } from '@/lib/posts'; import HeroSlider from '@/components/HeroSlider';
-import Finder from '@/components/Finder'; import BlogSlider from '@/components/BlogSlider';
-import Reveal from '@/components/Reveal'; import Counter from '@/components/Counter'; import ReviewsSlider from '@/components/ReviewsSlider';
+import { pageMeta, heroSlides, siteUrl, absUrl, ld } from '@/lib/seo'; import { listCols } from '@/lib/posts'; import BlogSlider from '@/components/BlogSlider';
+import Reveal from '@/components/Reveal';
+import Hero from '@/components/home/Hero'; import DestSlider from '@/components/home/DestSlider'; import Offers from '@/components/home/Offers'; import Presence from '@/components/home/Presence';
+import Process from '@/components/home/Process'; import Marquee from '@/components/home/Marquee'; import Head from '@/components/home/Head'; import Counter from '@/components/Counter'; import ReviewsSlider from '@/components/ReviewsSlider';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() { const c = await getContent(); const m = pageMeta(c, 'home', c.site.name, '/', safeUrl); m.title = { absolute: c.seo.homeTitle || c.site.name }; return m; }
 export default async function Home() {
-  const c = await getContent(); const { home: h, site, finder, blog } = c;
+  const c = await getContent(); const { home: h, site, blog } = c;
   const slides = heroSlides(h, safeUrl); const base = siteUrl(c);
   const org = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: site.name, url: base, logo: absUrl(base, safeUrl(site.logo)), image: absUrl(base, slides[0]?.image), telephone: site.phone || undefined, email: site.email || undefined, address: site.address || undefined, sameAs: [site.facebook, site.youtube, site.linkedin, site.x, site.instagram, site.tiktok].map(safeUrl).filter(u => /^https?:/.test(u)) };
   let posts = [];
   try { posts = await q(`SELECT ${await listCols()},GREATEST(1,CEIL(CHAR_LENGTH(body)/1400)) read_min FROM posts WHERE status='published' ORDER BY created_at DESC LIMIT 8`); } catch {}
   const google = await getGoogle();
   const reviews = [...(google?.reviews || []), ...h.stories.filter(s => s.text).map(s => ({ src: 'site', rating: 5, ...s }))];
-  const tick = [...h.ticker, ...h.ticker, ...h.ticker, ...h.ticker];
-  return (<div className="overflow-x-clip">
+  const u = (v) => safeUrl(v); const link = (v) => safeUrl(v) || '/contact';
+  const offers = h.offers.map(o => ({ ...o, image: u(o.image) || sceneFor(o.flag), flag: u(o.flag), url: link(o.url) }));
+  const branches = h.presence.branches.filter(b => b.name).map(b => ({ ...b, url: u(b.url) }));
+  const bgs = slides.length ? slides : [{ image: HERO_SCENE, alt: '' }];
+  const half = Math.ceil(h.universities.length / 2);
+  const rows = h.universities.length > 9 ? [h.universities.slice(0, half), h.universities.slice(half)] : [h.universities, [...h.universities.slice(half), ...h.universities.slice(0, half)]];
+  const logo = (x) => <div className="w-[170px] sm:w-[214px] h-[84px] rounded-2xl border border-[#e8e8f8] bg-white shadow-[0_6px_18px_-10px_rgba(79,70,255,.3)] transition hover:border-[#4f46ff] grid place-items-center p-3 text-center text-sm font-bold text-[#0b0e5c]">{u(x.logo) ? <img src={u(x.logo)} alt={x.name} loading="lazy" className="max-h-[60px] max-w-full object-contain" /> : x.name}</div>;
+  const wrap = 'max-w-[1820px] mx-auto px-4 lg:px-12';
+  return (<div className="overflow-x-clip nx">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(org) }} />
-    <section>
-      <h1 className="sr-only">{h.title1} {h.title2}</h1>
-      {slides.length ? <HeroSlider slides={slides} interval={h.heroInterval} auto={h.heroAuto !== false} /> : <div className="aspect-[4/5] md:aspect-[192/70] bg-gradient-to-br from-brand to-sky-400" />}
-    </section>
-    <div className="max-w-6xl mx-auto px-4 mt-8"><Reveal variant="zoom"><Finder f={finder} /></Reveal></div>
-    <div className="bg-brand text-white mt-10 overflow-hidden"><div className="marquee py-3 text-sm font-medium">{tick.map((t, i) => <span key={i} className="mx-8 whitespace-nowrap"><span className="text-accent mr-3">◆</span>{t}</span>)}</div></div>
+    <Hero h={h} video={u(h.heroVideo)} poster={u(h.heroPoster)} slides={bgs} btnUrl="/contact" brand={site.name} logo={u(site.logo)} />
 
-    {h.stats?.length > 0 && <section className="max-w-6xl mx-auto px-4 mt-12"><div className="grid grid-cols-2 md:grid-cols-4 gap-4">{h.stats.map((s, i) => <Reveal key={i} delay={i * 100} className="lift text-center bg-white border rounded-2xl py-6 px-3">
-      <div className="text-3xl sm:text-4xl font-extrabold text-brand"><Counter value={s.value} suffix={s.suffix} /></div><div className="text-sm text-slate-600 mt-1">{s.label}</div></Reveal>)}</div></section>}
+    {offers.length > 0 && <section className="max-w-[1900px] mx-auto px-4 lg:px-5 mt-5"><Offers items={offers} /></section>}
 
-    <section className="max-w-6xl mx-auto px-4 mt-12"><div className="bg-white rounded-2xl shadow-lg grid grid-cols-2 md:grid-cols-5 gap-4 p-5 text-center text-sm">
-      {h.features.map((f, i) => <Reveal key={i} delay={i * 90} className="group rounded-xl p-2 hover:bg-sky-50 transition"><div className="text-3xl transition group-hover:scale-125 group-hover:-rotate-6">{f.icon}</div>{f.title}</Reveal>)}</div></section>
+    <section id="why" className={wrap + ' scroll-mt-24 mt-16'}><Presence p={h.presence} branches={branches} mapImage={u(h.presence.mapImage)} phone={site.phone} brand={site.name} /></section>
 
-    <section className="max-w-6xl mx-auto px-4 mt-16"><Reveal><h2 className="text-3xl font-bold text-brand">{h.uniTitle}</h2><p>{h.uniSub}</p></Reveal>
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mt-6">{h.universities.map((u, i) => <Reveal key={i} variant="zoom" delay={i * 70} className="lift border rounded-xl p-3 h-24 flex items-center justify-center text-center font-semibold text-sm bg-white">{u.logo ? <img src={safeUrl(u.logo)} alt={u.name} loading="lazy" className="max-h-full" /> : u.name}</Reveal>)}</div></section>
+    {h.stats?.length > 0 && <section className={wrap + ' mt-24'}><Head title={h.statsTitle} sub={h.statsSub} />
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{h.stats.map((s, i) => <Reveal key={i} delay={i * 110} className="lift text-center rounded-2xl border border-[#d5e0ea] bg-[#ebf2f8] py-8 px-5">
+        <div className="text-3xl lg:text-[34px] font-semibold"><Counter value={s.value} suffix={s.suffix} /></div><p className="mt-2 text-[17px] text-[#565656] leading-snug">{s.label}</p></Reveal>)}</div></section>}
 
-    <section id="why" className="scroll-mt-24 max-w-6xl mx-auto px-4 mt-16 grid md:grid-cols-5 gap-6">
-      <Reveal variant="left" className="md:col-span-2 gradbg text-white rounded-2xl p-7 shadow-xl"><h2 className="text-2xl font-bold">{h.whyTitle}</h2>
-        <ul className="mt-4 space-y-2.5">{h.why.map((w, i) => <li key={i} className="flex gap-2"><span className="text-accent">✔</span>{w}</li>)}</ul>
-        <Link href="/contact" className="inline-block mt-6 bg-accent text-black font-semibold rounded-full px-6 py-2.5 hover:scale-105 transition">{h.whyBtn}</Link>{h.whyImage && <img src={safeUrl(h.whyImage)} alt={h.whyImageAlt || h.whyTitle} loading="lazy" className="mt-5 rounded-xl w-full" />}</Reveal>
-      <Reveal variant="right" className="md:col-span-3 rounded-2xl border p-7 bg-white"><h2 className="text-2xl font-bold text-brand">{h.stepsTitle}</h2><p>{h.stepsSub}</p>
-        <div className="relative mt-8"><div className="stepline hidden md:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand to-accent" />
-          <div className="relative grid grid-cols-2 md:grid-cols-5 gap-4 text-center text-sm">{h.steps.map((s, i) => <Reveal key={i} delay={i * 130} className="group"><div className="w-14 h-14 mx-auto rounded-full bg-brand text-2xl flex items-center justify-center ring-4 ring-white shadow-lg transition group-hover:scale-110 group-hover:bg-accent">{s.icon}</div><b className="block mt-2 text-brand">{i + 1}</b><div>{s.title}</div></Reveal>)}</div></div></Reveal></section>
+    {h.destinations.length > 0 && <section className="bg-[#ebf2f9] py-20 mt-20"><div className={wrap}><Head title={h.destTitle} sub={h.destSub} />
+      <DestSlider>{h.destinations.map((d, i) => <Reveal key={i} delay={(i % 4) * 110} className="group h-full">
+        <article className="lift h-full flex flex-col rounded-[20px] bg-white overflow-hidden text-center shadow-[0_10px_30px_-12px_rgba(15,40,90,.18)]">
+          <div className="relative h-[215px]"><div className="absolute inset-0 overflow-hidden"><img src={u(d.image) || sceneFor(d.flag)} alt={d.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" /></div>
+            {u(d.flag) && <img src={u(d.flag)} alt={`${d.name} flag`} className="absolute left-1/2 -bottom-8 -translate-x-1/2 w-16 h-16 rounded-full object-cover border-4 border-white shadow-lg" />}</div>
+          <div className="flex-1 flex flex-col items-center px-6 pt-12 pb-6"><h3 className="text-lg font-bold uppercase tracking-wider text-[#000c8e]">{d.name}</h3><p className="mt-2 text-sm text-slate-600 leading-6 flex-1">{d.text}</p>
+            <Link href={link(d.url)} className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#000c8e] text-[#000c8e] text-sm font-bold px-6 py-2.5 transition hover:bg-[#000c8e] hover:text-white">Explore {d.name} <Icon name="right" size={16} stroke={1.6} /></Link></div></article></Reveal>)}</DestSlider></div></section>}
 
-    {posts.length > 0 && <Reveal as="section" className="max-w-6xl mx-auto px-4 mt-16"><div className="flex justify-between items-end mb-5"><div><h2 className="text-3xl font-bold text-brand">{blog.title}</h2><p>{blog.sub}</p></div><Link href="/blog" className="text-brand font-semibold text-sm hover:underline">View all →</Link></div><BlogSlider posts={posts} /></Reveal>}
+    {h.universities.length > 0 && <section className="mt-20"><div className={wrap}><Head title={h.uniTitle} sub={h.uniSub} /></div>
+      <div className="space-y-4"><Marquee items={rows[0]} min={10} render={logo} label="Universities" /><Marquee items={rows[1]} min={10} reverse render={logo} label="More universities" /></div></section>}
 
-    {reviews.length > 0 && <section id="stories" className="scroll-mt-24 mt-16 bg-gradient-to-b from-slate-50 to-white py-14"><div className="max-w-6xl mx-auto px-4">
-      <Reveal className="flex flex-wrap gap-6 justify-between items-end mb-6"><div><h2 className="text-3xl font-bold text-brand">{h.storiesTitle}</h2><p>{h.storiesSub}</p></div>
-        {google && <div className="flex items-center gap-4 bg-white border rounded-2xl px-5 py-3 shadow-sm"><div className="text-4xl font-extrabold">{google.rating.toFixed(1)}</div><div><div className="text-amber-400 text-lg leading-none">{'★'.repeat(Math.round(google.rating))}</div><div className="text-xs text-slate-500 mt-1">{google.total} Google reviews</div></div>
-          <a href={`https://search.google.com/local/writereview?placeid=${encodeURIComponent(google.placeId)}`} target="_blank" rel="noopener noreferrer" className="ml-2 bg-brand text-white text-xs font-semibold rounded-full px-4 py-2 hover:opacity-90">{h.writeReview}</a></div>}</Reveal>
-      <Reveal delay={150}><ReviewsSlider items={reviews} /></Reveal></div></section>}
+    {reviews.length > 0 && <section id="stories" className="scroll-mt-24 mt-20 bg-gradient-to-b from-slate-50 to-white py-16"><Head title={h.storiesTitle} sub={h.storiesSub} />
+      {google && <div className="flex justify-center mb-8 px-4"><div className="flex flex-wrap justify-center items-center gap-4 bg-white border rounded-2xl px-5 py-3 shadow-sm"><div className="text-4xl font-extrabold">{google.rating.toFixed(1)}</div><div><div className="text-amber-400 text-lg leading-none">{'★'.repeat(Math.round(google.rating))}</div><div className="text-xs text-slate-500 mt-1">{google.total} Google reviews</div></div>
+        <a href={`https://search.google.com/local/writereview?placeid=${encodeURIComponent(google.placeId)}`} target="_blank" rel="noopener noreferrer" className="bg-brand text-white text-xs font-semibold rounded-full px-4 py-2 hover:opacity-90">{h.writeReview}</a></div></div>}
+      <ReviewsSlider items={reviews} /></section>}
 
-    <section className="max-w-6xl mx-auto px-4 mt-16"><Reveal variant="zoom" className="gradbg text-white rounded-3xl p-8 sm:p-10 flex flex-wrap gap-6 justify-between items-center shadow-2xl">
-      <div><h2 className="text-3xl font-bold">{h.ctaTitle}</h2><p className="mt-1 opacity-90">{h.ctaText}</p><Link href="/contact" className="inline-block mt-5 bg-accent text-black font-semibold rounded-full px-7 py-3 hover:scale-105 transition">{h.ctaBtn}</Link></div>
-      <div className="flex gap-4 text-sm"><a href={`https://wa.me/${site.whatsapp}`} className="bg-white/15 hover:bg-white/25 rounded-xl px-4 py-3 transition">WhatsApp<br />{site.phone}</a><a href={site.messenger} className="bg-white/15 hover:bg-white/25 rounded-xl px-4 py-3 transition">Messenger</a></div></Reveal></section>
+    {h.process.length > 0 && <section className={wrap + ' mt-20'}><Head title={h.processTitle} sub={h.processSub} /><Process steps={h.process} btn={h.processBtn} upNext={h.processNext} /></section>}
+
+    {posts.length > 0 && <Reveal as="section" className={wrap + ' mt-20 mb-4'}><Head title={blog.title} sub={blog.sub} /><BlogSlider posts={posts} />
+      <div className="text-center mt-8"><Link href="/blog" className="nx-btn nx-shine">View all articles <Icon name="right" /></Link></div></Reveal>}
+    <div className="h-16" />
   </div>);
 }

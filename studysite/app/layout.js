@@ -24,6 +24,6 @@ export default async function Root({ children }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href={`https://fonts.googleapis.com/css2?family=${f}:wght@400;500;600;700;800&display=swap`} rel="stylesheet" />
     <style dangerouslySetInnerHTML={{ __html: `:root{--brand:${/^#[0-9a-f]{6}$/i.test(t.brand) ? t.brand : '#0b3a9e'};--accent:${/^#[0-9a-f]{6}$/i.test(t.accent) ? t.accent : '#fbbf24'};--font:'${t.font.replace(/[^\w ]/g, '')}'}` }} />
-  <noscript><style>{`.rv{opacity:1!important;transform:none!important}`}</style></noscript>
+  <noscript><style>{`.rv,.nx-media,.nx-late{opacity:1!important;transform:none!important}.nx-word>span{transform:none!important}.nx-side,.nx-frame{display:none}`}</style></noscript>
   </head><body>{children}</body></html>);
 }

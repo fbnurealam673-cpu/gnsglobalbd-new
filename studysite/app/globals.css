@@ -51,3 +51,66 @@ img{max-width:100%}
 /* student dashboard */
 .sd{font-family:'Inter',var(--font),system-ui,sans-serif}
 .sd *{-webkit-font-smoothing:antialiased}
+
+/* ---------- home page sections ---------- */
+.nx{font-family:'DM Sans',var(--font),system-ui,sans-serif}
+.nx-btn{display:inline-flex;align-items:center;gap:.5rem;background:#4f46ff;color:#fff;font-weight:700;font-size:.95rem;border-radius:.75rem;padding:1rem 2rem;box-shadow:0 14px 30px -12px rgba(79,70,255,.8);transition:transform .25s,background-color .25s}
+.nx-btn:hover{background:#3b32e8;transform:translateY(-2px)}
+.nx-shine{position:relative;overflow:hidden}
+.nx-shine::after{content:'';position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:nxShine 3.2s ease-in-out infinite}
+.nx-marquee{overflow:hidden}
+.nx-track{display:flex;width:max-content;padding:8px 0;animation:marquee linear infinite}
+.nx-marquee:hover .nx-track,.nx-marquee:active .nx-track{animation-play-state:paused}
+.nx-rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.nx-zoom{animation:nxZoom 14s ease-in-out infinite alternate}
+.nx-swap{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+.nx-glow{box-shadow:0 0 0 8px rgba(79,70,255,.18),0 12px 30px -8px rgba(79,70,255,.7)}
+.nx-yt{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);pointer-events:none;border:0}
+.nx-dot{width:8px;height:8px;border-radius:99px;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.nx-ping{animation:nxPing 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.nx-float{animation:nxFloat 3s ease-in-out infinite}
+@keyframes nxShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes nxZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes nxPing{from{transform:scale(.4);opacity:1}to{transform:scale(3);opacity:0}}
+@keyframes nxFloat{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.nx-shine::after,.nx-track,.nx-rise,.nx-zoom,.nx-swap,.nx-ping,.nx-float{animation:none}.nx-marquee{overflow-x:auto}}
+
+/* hero: small frame that grows to full width while scrolling */
+.nx-hero{background:#04061c;position:relative}
+.nx-hero-long{height:calc(100svh + 100vh)}
+.nx-stage{position:sticky;top:65px;height:calc(100svh - 65px);min-height:520px;overflow:hidden;background:radial-gradient(ellipse 48% 58% at 50% 50%,#1e1a63 0,#0a0b33 55%,#04061c 100%)}
+.nx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(140,140,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,140,255,.07) 1px,transparent 1px);background-size:64px 64px}
+.nx-media{position:absolute;inset:0;overflow:hidden;opacity:0;transform-origin:center;will-change:transform,clip-path}
+.nx-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nx-frame{position:absolute;left:50%;top:7%;height:76%;aspect-ratio:9/17;transform:translateX(-50%);border:3px solid #fff;box-shadow:0 0 70px rgba(79,70,255,.45);pointer-events:none}
+.nx-frame>b{position:absolute;width:22px;height:22px;border:2px solid #8d86ff}
+.nx-frame>b:nth-child(1){left:-17px;top:-17px;border-right:0;border-bottom:0}.nx-frame>b:nth-child(2){right:-17px;top:-17px;border-left:0;border-bottom:0}
+.nx-frame>b:nth-child(3){left:-17px;bottom:-17px;border-right:0;border-top:0}.nx-frame>b:nth-child(4){right:-17px;bottom:-17px;border-left:0;border-top:0}
+.nx-plate{position:absolute;left:7px;right:7px;bottom:7px;height:20%;background:#0b1030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 8px}
+.nx-plate img{max-height:44px;max-width:75%;object-fit:contain}.nx-plate strong{font-size:17px;line-height:1.1}.nx-plate span{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#b3aeff}
+.nx-scroll{position:absolute;top:calc(100% + 34px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.nx-scroll i{display:block;width:2px;height:16px;margin:8px auto 0;background:#fff;border-radius:2px;animation:nxDrop 1.6s ease-in-out infinite}
+.nx-side{position:absolute;top:50%;translate:0 -50%;width:calc(50% - 25vh - 48px);padding:0 6vw}
+.nx-side-l{left:0;padding-right:0}.nx-side-r{right:0;padding-left:0;text-align:right}.nx-side-r .nx-bar{margin-left:auto}
+.nx-gradtext{background:linear-gradient(90deg,#aaa2ff,#5a50ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-bar{display:block;width:56px;height:3px;border-radius:3px;margin-top:20px;background:#4f46ff}
+.nx-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.nx-word>span{display:inline-block;transform:translateY(118%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.nx-late{opacity:0;transform:translateY(24px);transition:opacity .7s .3s,transform .7s .3s cubic-bezier(.2,.8,.2,1)}
+.nx-copy,.nx-late{pointer-events:none}.nx-stage.on .nx-copy,.nx-stage.on .nx-late{pointer-events:auto}
+.nx-stage:not(.on) .nx-late{visibility:hidden}
+.nx-stage.on .nx-word>span{transform:none}.nx-stage.on .nx-late{opacity:1;transform:none}
+.nx-fade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+@keyframes nxDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:1023px){.nx-frame{top:27%;height:43%}.nx-side{width:100%;padding:0 24px;text-align:center;translate:none}.nx-side-l{top:3.5%}.nx-side-r{top:auto;bottom:3%}.nx-side .nx-bar{display:none}.nx-side p:first-child span{display:inline}.nx-side p:first-child span+span{margin-left:.25em}.nx-side p:first-child{font-size:clamp(28px,8.6vw,60px)}.nx-side p:nth-child(2){font-size:14px;margin-top:8px}.nx-scroll{display:none}.nx-plate{gap:4px}.nx-plate strong{font-size:12px}.nx-plate span{font-size:6.5px;letter-spacing:.08em}}
+/* offers, branches */
+.nx-offers{--card:calc(50vw - 30px);touch-action:pan-y;user-select:none;container-type:inline-size}
+.nx-offers>div{--card:calc((100cqw - 20px)/2)}
+@media (max-width:1023px){.nx-offers>div{--card:100cqw}}
+.nx-presence{background:radial-gradient(circle at 78% 42%,#2427b5,transparent 52%),radial-gradient(circle at 0 100%,#151a96,transparent 45%),linear-gradient(120deg,#04083d,#000a78 60%,#050f95)}
+.nx-count{background:linear-gradient(180deg,#fff,#b3aeff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* step-by-step: stays in place while the page scrolls through the steps */
+@media (min-width:1024px) and (min-height:700px) and (prefers-reduced-motion:no-preference){.nx-pin{height:calc(600px + var(--steps)*42vh)}.nx-pin-in{position:sticky;top:max(76px,calc(50vh - 270px))}}
+.nx-tick{position:absolute;right:-1px;top:-1px;width:18px;height:18px;border-radius:99px;background:#22c55e;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;animation:pop .35s both}
+.nx-steps>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.nx-steps>:nth-child(2){animation-delay:.06s}.nx-steps>:nth-child(3){animation-delay:.12s}.nx-steps>:nth-child(4){animation-delay:.18s}
+@media (prefers-reduced-motion:reduce){.nx-word>span,.nx-late{transition:none}.nx-scroll i,.nx-steps>*,.nx-tick{animation:none}}

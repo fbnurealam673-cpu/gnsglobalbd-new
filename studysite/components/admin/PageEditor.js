@@ -43,11 +43,11 @@ export default function PageEditor({ pageKey }) {
   if (!c) return <p>Loading…</p>;
   const edit = (path, v) => { setC(setIn(c, path, v)); setDirty(true); };
   async function save() { setBusy(true); try { await api('/api/admin/content', 'PUT', c); setDirty(false); toast('Page updated ✔'); } catch (e) { toast(e.message, 1); } setBusy(false); }
-  const groups = [...P.sections.map(s => ({ ...s, path: P.path })), ...(P.extra || [])];
+  const groups = [...P.sections.map(s => ({ path: P.path, ...s })), ...(P.extra || [])];
   return (<div>
     <div className="wp-head"><h1>Edit {P.label}</h1><a className="btn" href={P.url} target="_blank" rel="noopener noreferrer">{P.viewLabel || 'View page ↗'}</a></div>
     {P.note && <div className="notice">{P.note}</div>}
     {groups.map((g, gi) => (<Box key={g.title} title={g.title} defaultOpen={gi === 0}>
-      {g.fields.map(f => <Field key={f.k} f={f} val={getIn(c, [g.path, f.k])} set={v => edit([g.path, f.k], v)} />)}</Box>))}
+      {g.fields.map(f => <Field key={f.k + f.label} f={f} val={getIn(c, [...g.path.split('.'), f.k])} set={v => edit([...g.path.split('.'), f.k], v)} />)}</Box>))}
     <div className="savebar"><button className="btn pri lg" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Update page'}</button><span style={{ color: dirty ? 'var(--warn)' : 'var(--mut)' }}>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span></div></div>);
 }

@@ -11,5 +11,5 @@ export default function Counter({ value, suffix = '' }) {
     }, { threshold: 0.4 });
     io.observe(el); return () => io.disconnect();
   }, [end]);
-  return <span ref={ref}>{Math.round(n).toLocaleString('en-US')}{suffix}</span>;
+  return <span ref={ref}>{Math.round(n)}{suffix}</span>;
 }

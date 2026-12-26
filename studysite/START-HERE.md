@@ -23,3 +23,13 @@ Live server: change DB_PASS, JWT_SECRET, ADMIN_PASS in .env first. See DEPLOY.md
 - Blog: click a card to open the full post page (image, content, share, previous/next, related).
 - Contact: map from an address or pasted embed code (Admin -> Pages -> Contact page -> Map location).
 - No new tables. Just copy the new files, run `npm install` (nothing new) and `npm run dev`.
+
+## Update 4 (home page redesign)
+- Everything on the home page is edited in Admin -> Pages -> Home. No database change and no new npm package.
+- Hero: a small portrait frame grows to full width on scroll. Set your video (YouTube or https .mp4 link) or images in "Hero (video / images)", and the side texts in "Hero opening animation".
+- Offers: one card at a time, endless loop, swipe or drag. Upload only a photo (no title and text) to show a ready-made banner.
+- Branches: add city, latitude and longitude; the pin and label appear on the Bangladesh map by themselves.
+- University logos: two rows, one moves left and one moves right.
+- Step-by-step process: the plane follows the scroll on large screens and moves on by itself.
+- Destinations and offers without a photo use the built-in pictures in /public/scenes. Upload a photo to replace them.
+- Call and WhatsApp buttons use the numbers from Admin -> Settings. Clear a number to hide its button.

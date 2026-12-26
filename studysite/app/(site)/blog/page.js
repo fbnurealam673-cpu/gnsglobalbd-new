@@ -55,7 +55,7 @@ async function getBlogData(rawCat) {
 export default async function Blog({ searchParams }) {
   let blog = {};
   try {
-    blog = (await getContent()) || {};
+    blog = (await getContent())?.blog || {};
   } catch {
     blog = {};
   }
@@ -72,8 +72,8 @@ export default async function Blog({ searchParams }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
-      <h1 className="text-4xl font-extrabold text-brand">{blog.blog_title || 'Blog'}</h1>
-      <p className="mt-2 text-slate-600">{blog.blog_sub || ''}</p>
+      <h1 className="text-4xl font-extrabold text-brand">{blog.title || 'Blog'}</h1>
+      <p className="mt-2 text-slate-600">{blog.sub || ''}</p>
 
       <div className="flex flex-wrap gap-2 mt-6">
         <Link href="/blog" className={chip(!cat)}>

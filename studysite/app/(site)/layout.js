@@ -1,6 +1,6 @@
 import Link from 'next/link'; import Script from 'next/script';
 import { getContent, safeUrl } from '@/lib/content'; import { studentSession } from '@/lib/auth'; import { gaId, gtmId } from '@/lib/seo';
-import Header from '@/components/Header'; import AuthModal from '@/components/AuthModal'; import Footer from '@/components/Footer';
+import Header from '@/components/Header'; import AuthModal from '@/components/AuthModal'; import FloatButtons from '@/components/FloatButtons'; import Footer from '@/components/Footer';
 export const dynamic = 'force-dynamic';
 export default async function SiteLayout({ children }) {
   const { site, nav, seo, footer } = await getContent(); const st = await studentSession();
@@ -16,5 +16,6 @@ export default async function SiteLayout({ children }) {
     <AuthModal site={site} />
     <main>{children}</main>
     <Footer site={site} f={footer} />
+    <FloatButtons phone={site.phone} whatsapp={site.whatsapp} />
   </>);
 }
