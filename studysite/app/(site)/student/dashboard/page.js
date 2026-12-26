@@ -19,7 +19,7 @@ export default async function Dash({ searchParams }) {
   const approved = apps.filter(a => a.status === 'Approved').length; const active = apps.filter(a => a.status !== 'Approved' && a.status !== 'Rejected').length;
   const stats = [['Applications', apps.length, 'M9 12h6M9 16h6M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z', 'bg-sky-50 text-sky-600'], ['In progress', active, 'M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'bg-amber-50 text-amber-600'], ['Approved', approved, 'M5 13l4 4L19 7', 'bg-emerald-50 text-emerald-600']];
   return (<div className="sd bg-slate-50 min-h-[70vh]"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-6">
+    <div className="wrap py-8 sm:py-10 space-y-6">
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-sky-500 text-white p-6 sm:p-8 shadow-lg">
         <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl" />
         <div className="relative flex flex-wrap items-center gap-5">

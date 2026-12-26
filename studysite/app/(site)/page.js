@@ -21,13 +21,13 @@ export default async function Home() {
   const half = Math.ceil(h.universities.length / 2);
   const rows = h.universities.length > 9 ? [h.universities.slice(0, half), h.universities.slice(half)] : [h.universities, [...h.universities.slice(half), ...h.universities.slice(0, half)]];
   const logo = (x) => <div className="w-[170px] sm:w-[214px] h-[84px] rounded-2xl border border-[#e8e8f8] bg-white shadow-[0_6px_18px_-10px_rgba(79,70,255,.3)] transition hover:border-[#4f46ff] grid place-items-center p-3 text-center text-sm font-bold text-[#0b0e5c]">{u(x.logo) ? <img src={u(x.logo)} alt={x.name} loading="lazy" className="max-h-[60px] max-w-full object-contain" /> : x.name}</div>;
-  const wrap = 'max-w-[1820px] mx-auto px-4 lg:px-12';
+  const wrap = 'wrap';
   return (<div className="overflow-x-clip nx">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(org) }} />
     <Hero h={h} video={u(h.heroVideo)} poster={u(h.heroPoster)} slides={bgs} btnUrl="/contact" brand={site.name} logo={u(site.logo)} />
 
-    {offers.length > 0 && <section className="max-w-[1900px] mx-auto px-4 lg:px-5 mt-5"><Offers items={offers} /></section>}
+    {offers.length > 0 && <section className="wrap mt-5"><Offers items={offers} /></section>}
 
     <section id="why" className={wrap + ' scroll-mt-24 mt-16'}><Presence p={h.presence} branches={branches} mapImage={u(h.presence.mapImage)} phone={site.phone} brand={site.name} /></section>
 

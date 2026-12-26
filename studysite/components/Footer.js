@@ -22,7 +22,7 @@ export default function Footer({ site, f }) {
     .map(([k, n, u]) => [k, n, safeUrl(u)]).filter(([, , u]) => u && u !== '#');
   const copy = String(site.footerText || '').replace(/\{year\}/gi, String(new Date().getFullYear()));
   return (<footer style={{ background: bg }} className="text-white mt-16">
-    <div className="max-w-6xl mx-auto px-4 pt-12 pb-10">
+    <div className="wrap pt-12 pb-6">
       <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
         {cols.map((c, i) => <div key={i}>
           {c.title && <h2 className="text-xs font-medium text-[#a9c4ff] mb-5">{c.title}</h2>}
@@ -32,8 +32,9 @@ export default function Footer({ site, f }) {
           <span className="mt-0.5">{f.region}</span>
           <svg viewBox="0 0 12 12" width="12" height="12" className="mt-1" aria-hidden="true"><path d="M2 4.2l4 3.6 4-3.6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
       </div>
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-5">
+      <div className="mt-12 flex justify-center lg:justify-start">
         <div className="flex items-center gap-7">{socials.map(([k, n, u]) => <a key={k} href={u} target="_blank" rel="noopener noreferrer me" aria-label={n} className="text-white hover:text-[#a9c4ff] transition"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={ICONS[k]} /></svg></a>)}</div>
-        <p className="text-xs text-slate-300">{copy}</p></div>
+        </div>
+      <p className="mt-6 border-t border-white/20 pt-6 text-center text-xs text-slate-300">{copy}</p>
     </div></footer>);
 }

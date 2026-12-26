@@ -1,6 +1,7 @@
 const mysql = require('mysql2/promise'); const bcrypt = require('bcryptjs');
 (async () => {
-  const db = await mysql.createConnection({ host: process.env.DB_HOST, user: process.env.DB_USER, password: process.env.DB_PASS, database: process.env.DB_NAME });
+  const tls = process.env.DB_SSL === 'true' || (process.env.DB_SSL !== 'false' && /\.tidbcloud\.com$/i.test(process.env.DB_HOST || ''));
+  const db = await mysql.createConnection({ ...(tls ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } } : {}), port: Number(process.env.DB_PORT) || 3306, host: process.env.DB_HOST, user: process.env.DB_USER, password: process.env.DB_PASS, database: process.env.DB_NAME });
   await db.query(`CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(60) UNIQUE NOT NULL, pass_hash VARCHAR(100) NOT NULL, must_change TINYINT DEFAULT 1)`);
   await db.query(`CREATE TABLE IF NOT EXISTS settings(k VARCHAR(60) PRIMARY KEY, v LONGTEXT)`);
   await db.query(`CREATE TABLE IF NOT EXISTS posts(id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(255), slug VARCHAR(255) UNIQUE, excerpt TEXT, image VARCHAR(255), body LONGTEXT, status ENUM('draft','published') DEFAULT 'draft', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)`);

@@ -20,13 +20,13 @@ export default async function Post({ params }) {
   const related = await q(`SELECT ${await listCols()},GREATEST(1,CEIL(CHAR_LENGTH(body)/1400)) read_min FROM posts WHERE status='published' AND id<>? ORDER BY (category=?) DESC, created_at DESC LIMIT 3`, [p.id, p.category]);
   return (<div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(article) }} />
-    <header className="bg-gradient-to-b from-sky-50 to-white border-b"><div className="max-w-3xl mx-auto px-4 pt-10 pb-8">
+    <header className="bg-gradient-to-b from-sky-50 to-white border-b"><div className="wrap pt-10 pb-8">
       <nav className="text-sm text-slate-500 flex flex-wrap gap-2"><Link href="/" className="hover:text-brand">Home</Link>/<Link href="/blog" className="hover:text-brand">Blog</Link>/<Link href={`/blog?cat=${encodeURIComponent(p.category)}`} className="hover:text-brand">{p.category}</Link></nav>
       <span className="inline-block mt-5 bg-brand/10 text-brand text-xs font-semibold rounded-full px-3 py-1">{p.category}</span>
       <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mt-3">{p.title}</h1>
       {p.excerpt && <p className="text-lg text-slate-600 mt-4">{p.excerpt}</p>}
       <div className="flex items-center gap-3 mt-6 text-sm text-slate-500"><span className="w-9 h-9 rounded-full bg-brand text-white grid place-items-center font-bold">{(site.name || 'A')[0]}</span><span><b className="text-slate-800">{site.name}</b><br />{new Date(p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · {p.read_min} min read</span></div></div></header>
-    <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10 items-start">
+    <div className="wrap grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10 items-start">
     <article className="min-w-0 py-8">
       {p.image && <img src={safeUrl(p.image)} alt={p.image_alt || p.title} className="w-full rounded-2xl shadow-lg -mt-2 mb-8 aspect-[16/9] object-cover" />}
       <div className="article" dangerouslySetInnerHTML={{ __html: p.body }} />
@@ -38,6 +38,6 @@ export default async function Post({ params }) {
         <Link href="/blog" className="flex items-center justify-center gap-2 rounded-xl bg-brand text-white font-semibold px-6 py-4 shadow-lg transition hover:-translate-y-0.5 hover:opacity-95">All Blogs →</Link>
       </aside>
     </div>
-    {related.length > 0 && <section className="bg-slate-50 py-12 mt-6"><div className="max-w-6xl mx-auto px-4"><h2 className="text-2xl font-bold text-brand mb-6">More articles</h2><div className="grid md:grid-cols-3 gap-6">{related.map(r => <PostCard key={r.slug} p={r} />)}</div></div></section>}
+    {related.length > 0 && <section className="bg-slate-50 py-12 mt-6"><div className="wrap"><h2 className="text-2xl font-bold text-brand mb-6">More articles</h2><div className="grid md:grid-cols-3 gap-6">{related.map(r => <PostCard key={r.slug} p={r} />)}</div></div></section>}
   </div>);
 }

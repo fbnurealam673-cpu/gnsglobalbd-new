@@ -3,6 +3,15 @@ import bcrypt from 'bcryptjs';
 import { q } from './db';
 import { sign, ipOf, cookieOpts, throttled } from './auth';
 const DUMMY = '$2a$12$' + 'a'.repeat(53);
+function reason(e) {
+  if (/JWT_SECRET/.test(e.message)) return 'JWT_SECRET is missing in .env';
+  if (e.code === 'ER_ACCESS_DENIED_ERROR') return 'database username or password is wrong';
+  if (e.code === 'ER_NO_SUCH_TABLE') return 'database tables are missing (run npm run setup)';
+  if (e.code === 'ER_BAD_DB_ERROR') return 'database name is wrong';
+  if (/insecure transport/i.test(e.message)) return 'database needs SSL (DB_SSL=true)';
+  if (['ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT', 'EAI_AGAIN'].includes(e.code)) return 'cannot reach the database (check DB_HOST and DB_PORT)';
+  return e.code || 'see the server log';
+}
 export async function loginFlow(req, { table, field, role, cookie, exp, maxAge }) {
   try {
     const ip = ipOf(req);
@@ -17,6 +26,7 @@ export async function loginFlow(req, { table, field, role, cookie, exp, maxAge }
     res.cookies.set(cookie, await sign({ uid: u.id, role }, exp), cookieOpts(maxAge));
     return res;
   } catch (e) {
-    return NextResponse.json({ error: process.env.NODE_ENV === 'production' ? 'Server error' : 'Server error: ' + e.message }, { status: 500 });
+    console.error('Login failed:', e.code || '', e.message);
+    return NextResponse.json({ error: 'Server error: ' + reason(e) }, { status: 500 });
   }
 }

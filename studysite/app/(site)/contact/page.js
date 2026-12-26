@@ -11,7 +11,7 @@ function mapSrc(c, site) {
 export default async function Contact() {
   const { contact: c, site } = await getContent(); const src = c.showMap ? mapSrc(c, site) : '';
   const addr = c.mapAddress || site.address;
-  return (<div className="max-w-6xl mx-auto px-4 py-12">
+  return (<div className="wrap py-12">
     <div className="grid md:grid-cols-2 gap-10">
       <Reveal variant="left"><h1 className="text-4xl font-extrabold text-brand">{c.title}</h1><p className="mt-3">{c.intro}</p>
         <ul className="mt-6 space-y-3">{[['📞', site.phone, `tel:${site.phone}`], ['✉️', site.email, `mailto:${site.email}`], ['📍', site.address]].map(([i, t, h], k) => <li key={k} className="flex gap-3 items-center bg-white border rounded-xl p-3"><span className="w-10 h-10 rounded-full bg-brand/10 grid place-items-center">{i}</span>{h ? <a href={h}>{t}</a> : t}</li>)}</ul></Reveal>

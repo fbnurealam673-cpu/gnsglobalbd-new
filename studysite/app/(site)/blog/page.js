@@ -71,7 +71,7 @@ export default async function Blog({ searchParams }) {
     }`;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
+    <div className="wrap py-12">
       <h1 className="text-4xl font-extrabold text-brand">{blog.title || 'Blog'}</h1>
       <p className="mt-2 text-slate-600">{blog.sub || ''}</p>
 
@@ -93,7 +93,7 @@ export default async function Blog({ searchParams }) {
       {!posts.length ? (
         <p className="mt-8 text-slate-600">No posts yet.</p>
       ) : (
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
+        <div className="grid md:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
           {posts.map((p, idx) => (
             <PostCard key={p.slug || p.id || idx} p={p} />
           ))}

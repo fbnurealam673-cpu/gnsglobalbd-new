@@ -2,7 +2,8 @@ import mysql from 'mysql2/promise';
 
 const g = globalThis;
 
-const useSsl = process.env.DB_SSL === 'true';
+// TiDB Cloud refuses plain connections, so TLS is switched on for it automatically
+const useSsl = process.env.DB_SSL === 'true' || (process.env.DB_SSL !== 'false' && /\.tidbcloud\.com$/i.test(process.env.DB_HOST || ''));
 
 export const pool =
   g._pool ||
